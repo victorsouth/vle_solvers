@@ -14,6 +14,7 @@
 #include <stdexcept>
 #include <string>
 #include <functional>
+#include <filesystem>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -27,6 +28,7 @@
 #include "db/component_properties.h"
 #include "db/fluid_stubdata.h"
 #include "db/thermo_db.h"
+#include "db/thermo_db_file.h"
 
 
 // Был объявлен в #include "fluid\fluid_base.h"
