@@ -459,7 +459,7 @@ void fluid_rault_dalton_t::flash_unsafe(double pressure, double temperature, dou
                 rr.residuals(x),
                 rr.jacobian_dense(x)
             };
-        },0,1,Solver1DMethod::Newton,0.5);
+        },0,1,Solver1DMethod::Newton,0.5,100.*std::numeric_limits<double>::epsilon());
 #if 0
         fixed_solver_result_t<1> solver_result = rr.solve(&nullptr);
         if (solver_result.result_code != numerical_result_code_t::Converged) {
