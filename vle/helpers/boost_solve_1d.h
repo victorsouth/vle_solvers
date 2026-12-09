@@ -15,11 +15,17 @@ enum class Solver1DMethod {
 
 /// \brief The Solver1DReport class
 struct Solver1DReport {
+    /// \brief converged
     bool converged = false;
+    /// \brief root
     double root = 0.0;
+    /// \brief residual
     double residual = 0.0;
+    /// \brief iterations
     std::uintmax_t iterations = 0;
+    /// \brief method_used
     Solver1DMethod method_used = Solver1DMethod::Toms748;
+    /// \brief error_msg
     std::string error_msg;
 };
 

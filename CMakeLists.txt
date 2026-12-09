@@ -86,6 +86,7 @@ set(SOURCE_FLUID_SOLVERS
 set(HEADER_HELPERS
     vle/helpers/physical_helpers.h
     vle/helpers/string_helpers.h
+    vle/helpers/boost_solve_1d.h
 )
 
 # Организация папок с исходниками в сгенерированном проекте VS
