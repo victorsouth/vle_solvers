@@ -1,4 +1,5 @@
 ﻿#include "../vle_solvers.h"
+#include "helpers/boost_solve_1d.h"
 
 using std::endl;
 
@@ -453,8 +454,14 @@ void fluid_rault_dalton_t::flash_unsafe(double pressure, double temperature, dou
     else {
 
         rachford_rice2_t rr(this, pressure, temperature);
-        fixed_solver_result_analysis_t<1> analiz;
-        fixed_solver_result_t<1> solver_result = rr.solve(&analiz);
+        Solver1DReport solver_result=universal_solve_1d_safe([&](double x){
+            return std::pair{
+                rr.residuals(x),
+                rr.jacobian_dense(x)
+            };
+        },0,1,Solver1DMethod::Newton,0.5);
+#if 0
+        fixed_solver_result_t<1> solver_result = rr.solve(&nullptr);
         if (solver_result.result_code != numerical_result_code_t::Converged) {
             pt_flash_stub_data_t data;
             data.fluid = get_mock_data();
@@ -464,6 +471,17 @@ void fluid_rault_dalton_t::flash_unsafe(double pressure, double temperature, dou
             //throw std::runtime_error("fluid_rault_dalton_t::flash() RR not convered");
         }
         auto rr_result = rr.build_result(solver_result.argument);
+#else
+        if (!solver_result.converged) {
+            pt_flash_stub_data_t data;
+            data.fluid = get_mock_data();
+            data.pressure = pressure;
+            data.temperature = temperature;
+            crashdump_and_throw("fluid_rault_dalton_t flash ", data);
+            //throw std::runtime_error("fluid_rault_dalton_t::flash() RR not convered");
+        }
+        auto rr_result = rr.build_result(solver_result.root);
+#endif
         build_twophase_result2(pressure, temperature, rr_result, result);
     }
 }
