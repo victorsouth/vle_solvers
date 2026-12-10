@@ -111,7 +111,7 @@ Solver1DReport universal_solve_1d_safe(
         // 2. Проверка фактической невязки (отсекает ложную сходимость на разрывах функции)
         if (std::isnan(report.residual) || report.residual > max_residual) {
             report.converged = false;
-            report.error_msg = "Residual is too high or NaN (possible discontinuity or flat region)";
+            report.error_msg = "Residual is too high or NaN (possible discontinuity or flat region)"+std::to_string(report.residual);
             return report;
         }
 

@@ -454,14 +454,8 @@ void fluid_rault_dalton_t::flash_unsafe(double pressure, double temperature, dou
     else {
 
         rachford_rice2_t rr(this, pressure, temperature);
-        Solver1DReport solver_result=universal_solve_1d_safe([&](double x){
-            return std::pair{
-                rr.residuals(x),
-                rr.jacobian_dense(x)
-            };
-        },0,1,Solver1DMethod::Newton,0.5,100.*std::numeric_limits<double>::epsilon());
 #if 0
-        fixed_solver_result_t<1> solver_result = rr.solve(&nullptr);
+        fixed_solver_result_t<1> solver_result = rr.solve(nullptr);
         if (solver_result.result_code != numerical_result_code_t::Converged) {
             pt_flash_stub_data_t data;
             data.fluid = get_mock_data();
@@ -472,7 +466,26 @@ void fluid_rault_dalton_t::flash_unsafe(double pressure, double temperature, dou
         }
         auto rr_result = rr.build_result(solver_result.argument);
 #else
+        Solver1DReport solver_result=/*universal_solve_1d_safe([&](double x){
+            return std::pair{
+                rr.residuals(x),
+                rr.jacobian_dense(x)
+            };
+        },0,1,Solver1DMethod::Newton,0.5,50.*std::numeric_limits<double>::epsilon());
         if (!solver_result.converged) {
+            std::cerr<<"1:"<<solver_result.error_msg<<'\t'<<solver_result.root<<std::endl;
+            solver_result = */universal_solve_1d_safe([&](double x){
+                return rr.residuals(x);
+                }, 0, 1, Solver1DMethod::Toms748,std::numeric_limits<double>::quiet_NaN(),50.*std::numeric_limits<double>::epsilon());
+        //}
+        if (!solver_result.converged) {
+            //std::cerr<<"2:"<<solver_result.error_msg<<'\t'<<solver_result.root<<std::endl;
+            solver_result = universal_solve_1d_safe([&](double x){
+                return rr.residuals(x);
+                }, 0, 1, Solver1DMethod::Bisect,std::numeric_limits<double>::quiet_NaN(),50.*std::numeric_limits<double>::epsilon());
+        }
+        if (!solver_result.converged) {
+            std::cerr<<"3:"<<solver_result.error_msg<<'\t'<<solver_result.root<<std::endl;
             pt_flash_stub_data_t data;
             data.fluid = get_mock_data();
             data.pressure = pressure;
