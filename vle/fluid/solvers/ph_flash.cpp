@@ -1,5 +1,5 @@
 ﻿#include "../../vle_solvers.h" // очень некрасивый инклуд...
-
+#include "helpers/boost_solve_1d.h"
 namespace vlelib {
 ;
 
@@ -255,7 +255,7 @@ double desired_liquid_vol_fraction_equation_fixed::solve(fixed_solver_result_t<1
 
     if (fabs(residuals(estimation)) < 1e-4)
         return estimation;
-
+#if 0
     fixed_newton_raphson<1>::solve_dense(
         *this, estimation, solver_parameters, solver_result);
 
@@ -263,6 +263,11 @@ double desired_liquid_vol_fraction_equation_fixed::solve(fixed_solver_result_t<1
         throw std::runtime_error("desired_liquid_vol_fraction_equation_fixed not converged");
     }
     return solver_result->argument;
+#else
+    auto result = universal_solve_1d_safe([&](double x)->std::pair<double,double>{
+        return {residuals(x),jacobian_dense(x)};},Pdew,Pbubble,Solver1DMethod::Newton,estimation);
+    return result.root;
+#endif
 }
 
 namespace {

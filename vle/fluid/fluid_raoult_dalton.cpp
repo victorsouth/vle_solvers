@@ -479,7 +479,7 @@ void fluid_rault_dalton_t::flash_unsafe(double pressure, double temperature, dou
                 }, 0, 1, Solver1DMethod::Toms748,std::numeric_limits<double>::quiet_NaN(),50.*std::numeric_limits<double>::epsilon());
         //}
         if (!solver_result.converged) {
-            //std::cerr<<"2:"<<solver_result.error_msg<<'\t'<<solver_result.root<<std::endl;
+            std::cerr<<"2:"<<solver_result.error_msg<<'\t'<<solver_result.root<<std::endl;
             solver_result = universal_solve_1d_safe([&](double x){
                 return rr.residuals(x);
                 }, 0, 1, Solver1DMethod::Bisect,std::numeric_limits<double>::quiet_NaN(),50.*std::numeric_limits<double>::epsilon());
