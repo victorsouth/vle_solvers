@@ -174,14 +174,9 @@ fixed_solver_result_t<1> rachford_rice2_t::solve(fixed_solver_result_analysis_t<
     solver_parameters.constraints.relative_boundary = 1.0;
     //solver_parameters.argument_increment_norm = (temperature<KELVIN_OFFSET/4.)?10.*std::numeric_limits<double>::epsilon():1.e-10;
     solver_parameters.argument_increment_norm = 50.*std::numeric_limits<double>::epsilon();
-    solver_parameters.line_search_fail_action = line_search_fail_action_t::TreatAsSuccess;
-    solver_parameters.line_search.iteration_count = 50;
-    //solver_parameters.step_criteria_assuming_search_step
-    if(false && temperature>KELVIN_OFFSET/2.){
-        solver_parameters.residuals_norm = std::numeric_limits<double>::epsilon();
-        solver_parameters.residuals_norm_allow_early_exit =true;
-        solver_parameters.residuals_norm_allow_force_success = true;
-    }
+    solver_parameters.line_search_fail_action = line_search_fail_action_t::PerformMinStep;
+    solver_parameters.step_criteria_assuming_search_step = true;
+    solver_parameters.line_search.iteration_count = 200;
 
     double initial_value = 0.5;
     if (std::isfinite(vapor_fraction_initial))
@@ -191,7 +186,8 @@ fixed_solver_result_t<1> rachford_rice2_t::solve(fixed_solver_result_analysis_t<
         solver_parameters.constraints.minimum, 
         solver_parameters.constraints.maximum
     ) = get_omega_boundaries();
-
+    std::wcout<<std::setprecision(16);
+    std::wcout<<"solver_parameters.constraints.minimum:"<<solver_parameters.constraints.minimum<<'\t'<<solver_parameters.constraints.maximum<<std::endl;
     solver_parameters.constraints.ensure_constraints(initial_value);
 
     fixed_solver_result_t<1> solver_result;
