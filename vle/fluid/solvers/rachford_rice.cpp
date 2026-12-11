@@ -175,8 +175,8 @@ fixed_solver_result_t<1> rachford_rice2_t::solve(fixed_solver_result_analysis_t<
     //solver_parameters.argument_increment_norm = (temperature<KELVIN_OFFSET/4.)?10.*std::numeric_limits<double>::epsilon():1.e-10;
     solver_parameters.argument_increment_norm = 50.*std::numeric_limits<double>::epsilon();
     solver_parameters.line_search_fail_action = line_search_fail_action_t::TreatAsFail;
-    solver_parameters.step_criteria_assuming_search_step = true;
-    solver_parameters.line_search.iteration_count = 200;
+    //solver_parameters.step_criteria_assuming_search_step = true;
+    //solver_parameters.line_search.iteration_count = 200;
 
     double initial_value = 0.5;
     if (std::isfinite(vapor_fraction_initial))
