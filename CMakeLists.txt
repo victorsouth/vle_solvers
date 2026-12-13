@@ -39,6 +39,7 @@ set(HEADER_DB
     vle/db/component_properties.h
     vle/db/fluid_stubdata.h
     vle/db/thermo_db.h
+    vle/db/thermo_db_file.h
     vle/db/td_functions.h
     vle/db/tdb_serialize_common.h
     vle/db/tdb_serialize_2026_02_02.h
@@ -51,6 +52,7 @@ set(SOURCE_DB
     vle/db/components_db_data.cpp
 	vle/db/components_db_data_BIP.cpp
     vle/db/thermo_db.cpp
+    vle/db/thermo_db_file.cpp
     vle/db/td_functions.cpp
 )
 
