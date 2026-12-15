@@ -22,6 +22,7 @@
 
 #include "physical_constants.h"
 
+#include "helpers/chemistry_helpers.h"
 #include "helpers/physical_helpers.h"
 #include "helpers/string_helpers.h"
 
