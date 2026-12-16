@@ -1,9 +1,5 @@
 #pragma once
 
-#include <cwctype>
-#include <stdexcept>
-#include <string>
-
 namespace vle_solvers {
 ;
 

@@ -1,18 +1,20 @@
 #pragma once
 
-/// @brief Жидкость CH4/O2/N2 для тестов индекса компонента
-static auto create_ch4_o2_n2_fluid()
+/// @brief Жидкость CH4/O2/N2 для тестов поиска индексов компонентов
+static std::unique_ptr<vlelib::fluid_rault_dalton_t> create_ch4_o2_n2_fluid()
 {
     std::vector<std::wstring> components{ L"CH4", L"O2", L"N2" };
-    return components_database.create_fluid<vlelib::fluid_rault_dalton_t>(
-        components, std::vector<double>{ 0.5, 0.3, 0.2 });
+    std::unique_ptr<vlelib::fluid_rault_dalton_t> result =
+        components_database.create_fluid<vlelib::fluid_rault_dalton_t>(
+            components, std::vector<double>{ 0.5, 0.3, 0.2 });
+    return result;
 }
 
 /// @brief Индекс существующего компонента совпадает с позицией в списке
 TEST(FluidGetComponentIndex, ReturnsIndex_WhenNameExists)
 {
     // Arrange: смесь CH4/O2/N2
-    auto fluid = create_ch4_o2_n2_fluid();
+    std::unique_ptr<vlelib::fluid_rault_dalton_t> fluid = create_ch4_o2_n2_fluid();
 
     // Act: индекс кислорода
     size_t oxygen_index = fluid->get_component_index(L"O2");
@@ -25,18 +27,22 @@ TEST(FluidGetComponentIndex, ReturnsIndex_WhenNameExists)
 TEST(FluidGetComponentIndex, Throws_WhenNameIsMissing)
 {
     // Arrange: смесь CH4/O2/N2
-    auto fluid = create_ch4_o2_n2_fluid();
+    std::unique_ptr<vlelib::fluid_rault_dalton_t> fluid = create_ch4_o2_n2_fluid();
 
     // Act: поиск отсутствующего CO2
+    auto find_missing = [&]() {
+        fluid->get_component_index(L"CO2");
+    };
+
     // Assert: формируется исключение
-    EXPECT_THROW(fluid->get_component_index(L"CO2"), std::logic_error);
+    EXPECT_THROW(find_missing(), std::logic_error);
 }
 
 /// @brief Имя первого компонента даёт нулевой индекс
 TEST(FluidGetComponentIndex, ReturnsZero_WhenFirstComponent)
 {
     // Arrange: смесь CH4/O2/N2
-    auto fluid = create_ch4_o2_n2_fluid();
+    std::unique_ptr<vlelib::fluid_rault_dalton_t> fluid = create_ch4_o2_n2_fluid();
 
     // Act: индекс метана
     size_t first_index = fluid->get_component_index(L"CH4");

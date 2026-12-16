@@ -10,6 +10,8 @@
 #include <numeric>
 #include <utility>
 #include <string>
+#include <cwctype>
+#include <cwchar>
 #include <mutex>
 #include <shared_mutex>
 #include <iomanip>
