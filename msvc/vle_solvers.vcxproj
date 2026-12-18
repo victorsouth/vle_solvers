@@ -90,6 +90,7 @@
     <ClInclude Include="..\vle\fluid\solvers\rachford_rice.h" />
     <ClInclude Include="..\vle\fluid\solvers\rachford_rice_am.h" />
     <ClInclude Include="..\vle\fluid\solvers\uv_flash.h" />
+    <ClInclude Include="..\vle\helpers\chemistry_helpers.h" />
     <ClInclude Include="..\vle\helpers\physical_helpers.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

@@ -146,6 +146,9 @@
     <ClInclude Include="..\vle\fluid\solvers\uv_flash.h">
       <Filter>Header Files\Fluid\Solvers</Filter>
     </ClInclude>
+    <ClInclude Include="..\vle\helpers\chemistry_helpers.h">
+      <Filter>Header Files\Helpers</Filter>
+    </ClInclude>
     <ClInclude Include="..\vle\helpers\physical_helpers.h">
       <Filter>Header Files\Helpers</Filter>
     </ClInclude>
