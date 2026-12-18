@@ -86,6 +86,7 @@ set(SOURCE_FLUID_SOLVERS
 )
 
 set(HEADER_HELPERS
+    vle/helpers/chemistry_helpers.h
     vle/helpers/physical_helpers.h
     vle/helpers/string_helpers.h
 )
@@ -186,6 +187,7 @@ if(VLE_SOLVERS_BUILD_TESTS)
     set(TESTING_HEADERS
         testing/test_database.h
         testing/test_fluid.h
+        testing/test_fluid_helpers.h
         testing/test_components.h
         testing/test_bips.h
         testing/test_bips_verification.h

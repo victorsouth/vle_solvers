@@ -35,6 +35,9 @@
     <ClInclude Include="..\testing\test_fluid.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\testing\test_fluid_helpers.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="..\testing\test_rachford_physical_constrained.h">
       <Filter>Header Files</Filter>
     </ClInclude>
