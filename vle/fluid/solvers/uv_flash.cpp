@@ -94,47 +94,6 @@ uv_flash_over_RR::uv_flash_over_RR(double volume, double molar_amount,
 }
 
 
-/// @brief Определение доли отгона
-/// @param fluid 
-/// @param P 
-/// @param T 
-/// @return 
-double calc_omega_extrapolation(const fluid_t* fluid, double P, double T)
-{
-    auto calc_omega_simple = [&](double P, double T) {
-        rachford_rice2_t rr(fluid, P, T);
-        auto rr_solver_result = rr.solve();
-
-        double omega = rr_solver_result.argument;
-        return omega;
-        };
-
-    double P_bubble = fluid->get_bubble_point_at_given_temperature(T);
-    double P_dew = fluid->get_dew_point_at_given_temperature(T);
-
-    if (P > P_bubble) {
-        double eps = 1e-4;
-        double dp = P_bubble * eps;
-        double omega_plus = calc_omega_simple(P_bubble + dp, T);
-        double omega_minus = calc_omega_simple(P_bubble - dp, T);
-        double domega_dp = (omega_plus - omega_minus) / (2 * eps);
-        double omega = sqrt(sqrt(P - P_bubble)) * domega_dp;
-        return omega;
-    }
-    //if (P < P_dew) {
-    //    double eps = 1e-4;
-    //    double dp = P_bubble * eps;
-    //    double omega_plus = calc_omega_simple(P_dew + dp, T);
-    //    double omega_minus = calc_omega_simple(P_dew - dp, T);
-    //    double domega_dp = (omega_plus - omega_minus) / (2 * eps);
-    //    double omega = 1 + (P - P_dew) * domega_dp;
-    //    return omega;
-    //}
-
-    return calc_omega_simple(P, T);
-}
-
-
 uv_flash_over_RR::var_type uv_flash_over_RR::residuals(const var_type& w)
 {
     auto [P, T] = denorm(w[0], w[1]);
