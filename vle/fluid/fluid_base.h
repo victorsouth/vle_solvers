@@ -283,6 +283,8 @@ public:
     const std::vector<const component_properties_t*>& get_components() const;
     /// @brief Возвращает количество компонентов
     size_t get_components_count() const;
+    /// @brief Индекс компонента по имени; при отсутствии бросает исключение
+    size_t get_component_index(const std::wstring& name) const;
     /// @brief Возвращает бинарные коэффициенты компонентов
     const Eigen::MatrixXd& get_binary_coeffs_ref() const;
 public:

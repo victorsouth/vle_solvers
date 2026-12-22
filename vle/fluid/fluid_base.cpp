@@ -250,6 +250,17 @@ const std::vector<const component_properties_t*>& fluid_fundamental_data_t::get_
     return components_;
 }
 
+size_t fluid_fundamental_data_t::get_component_index(const std::wstring& name) const
+{
+    for (size_t index = 0; index < components_.size(); ++index) {
+        if (components_[index]->name == name) {
+            size_t result = index;
+            return result;
+        }
+    }
+    throw std::logic_error("component not found in fluid");
+}
+
 const Eigen::MatrixXd& fluid_fundamental_data_t::get_binary_coeffs_ref() const
 {
     return *binary_coeffs_;

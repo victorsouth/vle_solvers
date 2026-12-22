@@ -10,6 +10,8 @@
 #include <numeric>
 #include <utility>
 #include <string>
+#include <cwctype>
+#include <cwchar>
 #include <mutex>
 #include <shared_mutex>
 #include <iomanip>
@@ -22,6 +24,7 @@
 
 #include "physical_constants.h"
 
+#include "helpers/chemistry_helpers.h"
 #include "helpers/physical_helpers.h"
 #include "helpers/string_helpers.h"
 
