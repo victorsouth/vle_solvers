@@ -179,6 +179,7 @@ if(VLE_SOLVERS_BUILD_TESTS)
 
     set(TESTING_SOURCE
         testing/testing_main.cpp
+        testing/RachfordRiceConvergence.cpp
     )
 
     set(TESTING_HEADERS
