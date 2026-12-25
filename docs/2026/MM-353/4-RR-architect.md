@@ -62,7 +62,7 @@ public:
 };
 ```
 
-Сопутствующие free-функции и структуры (в том же заголовке):
+Сопутствующие структуры (в том же заголовке):
 
 ```cpp
 /// @brief Доли компонента в паре и жидкости
@@ -82,7 +82,9 @@ struct rachford_rice_result_t {
     /// @brief Мольная доля отгона
     double vapor_split;
 };
-
+```
+Сопутствующие функции:
+```cpp
 /// @brief Уравнение Речфорда-Райса
 /// https://chemicals.readthedocs.io/chemicals.rachford_rice.html#two-phase-implementations
 /// @param split Доля отгона
@@ -102,8 +104,6 @@ double rr_derivative(double split, const Eigen::VectorXd& molar_fraction, const 
 inline std::pair<Eigen::VectorXd, Eigen::VectorXd> rr_calc_compositions(
     double split, const Eigen::VectorXd& molar_fraction, const Eigen::VectorXd& K_values, bool normalize_compositions = false);
 
-// TODO: Удалить эту бестолочь
-double calc_omega_extrapolation(const fluid_t* fluid, double P, double T);
 ```
 
 ## 2. Место в иерархии и зависимости
@@ -158,7 +158,7 @@ double calc_omega_extrapolation(const fluid_t* fluid, double P, double T);
 | Метод | Бизнес-логика (см. §4.3–4.4) | Архитектурная роль |
 | :--- | :--- | :--- |
 | `get_k_boundaries()` | $[K_{min}, K_{max}]$ по компонентам с $z_i \ne 0$; `runtime_error` при полностью нулевом составе | Первичная аналитика спектра $K_i$ |
-| `get_omega_boundaries()` | Отрезок между ближайшими полюсами $1/(1-K_i)$; `(NaN, NaN)` если все $K_i$ по одну сторону от 1 | Карта область поиска корня; используется `solve()` |
+| `get_omega_boundaries()` | Отрезок между ближайшими полюсами $1/(1-K_i)$; `(NaN, NaN)` если все $K_i$ по одну сторону от 1 | Область поиска корня; используется `solve()` |
 
 **Следствие:** границы не захардкожены в солвере, а вычисляются из данных задачи — солвер остаётся универсальным, а «знание о RR» остаётся внутри класса.
 
@@ -213,14 +213,8 @@ build_result(ω)                        ← x, y (+ пересчёт K при de
 rachford_rice_result_t { x, y, vapor_split }
 ```
 
-## 5. Соответствие принципам (SRP, Rule-of-7)
 
-* **SRP:** класс совмещает три роли, но каждая вынесена в отдельную группу методов: *система уравнений* (`residuals`/`jacobian_dense` — контракт `fixed_system_t`), *солвер-обвязка* (`solve`, `solve_physical_constrained`, `try_nonphysical_solve`), *постобработка* (`build_result`). Free-функции вынесены за пределы класса полностью.
-* **Инкапсуляция состояния:** все поля приватны; наружу отдаются только результаты (`rachford_rice_result_t`, `fixed_solver_result_t<1>`, пары границ).
-* **Расширяемость:** поскольку итерационный метод инкапсулирован в `solve()` через универсальный солвер, замена Ньютона на бисекцию/секущие (см. `3-RR-busines-logic.md`, §5) не затрагивает ни слои 1–3, ни `build_result` — меняется только «тонкая настройка» параметров и вызов `fixed_bisectional` вместо `fixed_newton_raphson`.
-* **Замечание (техдолг):** в заголовке присутствует free-функция `calc_omega_extrapolation` с пометкой `// TODO: Удалить эту бестолочь` — она не входит в описанную архитектуру и подлежит удалению.
-
-## 6. Связь с документацией бизнес-логики
+## 5. Связь с документацией бизнес-логики
 
 | Элемент архитектуры | Пункт бизнес-логики (`3-RR-busines-logic.md`) |
 | :--- | :--- |
