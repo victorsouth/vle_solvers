@@ -277,6 +277,8 @@ public:
     void set_molar_fraction(const std::vector<double>& fraction);
     /// @brief (потокобезопасно) Задает состав смеси (потокобезопасно), версия Eigen::VectorXd
     void set_molar_fraction(const Eigen::VectorXd& fraction);
+    /// @brief (потокобезопасно) Задает состав смеси по массовым долям
+    void set_mass_fraction(const Eigen::VectorXd& mass_fraction);
     /// @brief (потокобезопасно) Возвращает последний результат расчета
     flash_calculation_result_t get_last_flash_result() const;
     /// @brief (потокобезопасно) Основная расчетная задача парожидкостного равновесия
@@ -303,6 +305,8 @@ public:
     const std::vector<const component_properties_t*>& get_components() const;
     /// @brief Возвращает количество компонентов
     size_t get_components_count() const;
+    /// @brief Индекс компонента по имени; при отсутствии бросает исключение
+    size_t get_component_index(const std::wstring& name) const;
     /// @brief Возвращает бинарные коэффициенты компонентов
     const Eigen::MatrixXd& get_binary_coeffs_ref() const;
     /// @brief Собирает flash_conditions_t из состава, компонентов и BIP этого объекта.

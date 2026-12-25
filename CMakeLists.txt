@@ -39,6 +39,7 @@ set(HEADER_DB
     vle/db/component_properties.h
     vle/db/fluid_stubdata.h
     vle/db/thermo_db.h
+    vle/db/thermo_db_file.h
     vle/db/td_functions.h
     vle/db/tdb_serialize_common.h
     vle/db/tdb_serialize_2026_02_02.h
@@ -51,6 +52,7 @@ set(SOURCE_DB
     vle/db/components_db_data.cpp
 	vle/db/components_db_data_BIP.cpp
     vle/db/thermo_db.cpp
+    vle/db/thermo_db_file.cpp
     vle/db/td_functions.cpp
 )
 
@@ -84,6 +86,7 @@ set(SOURCE_FLUID_SOLVERS
 )
 
 set(HEADER_HELPERS
+    vle/helpers/chemistry_helpers.h
     vle/helpers/physical_helpers.h
     vle/helpers/string_helpers.h
 )
@@ -184,6 +187,7 @@ if(VLE_SOLVERS_BUILD_TESTS)
     set(TESTING_HEADERS
         testing/test_database.h
         testing/test_fluid.h
+        testing/test_fluid_helpers.h
         testing/test_components.h
         testing/test_bips.h
         testing/test_bips_verification.h
@@ -204,6 +208,11 @@ if(VLE_SOLVERS_BUILD_TESTS)
     )
     #target_precompile_headers(testing_vle_solvers REUSE_FROM ${PROJECT_NAME})
     install(TARGETS testing_vle_solvers DESTINATION bin)
+
+    enable_testing()
+    include(GoogleTest)
+    # PRE_TEST — для multi-config генератора Visual Studio
+    gtest_discover_tests(testing_vle_solvers DISCOVERY_MODE PRE_TEST)
 
 endif()
 
